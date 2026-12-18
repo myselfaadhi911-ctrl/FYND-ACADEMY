@@ -335,6 +335,8 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const root = document.documentElement;
+  // A layer the stylesheet hides (bold.css hides several) must not run a frame loop nobody sees.
+  const shown = (el) => getComputedStyle(el).display !== "none";
 
   /* 1. Flowing background — layered sine ribbons + drifting glows on a fixed canvas.
         Ribbons drift with scroll position and speed up with scroll velocity. */
@@ -342,7 +344,9 @@
   canvas.className = "flow-canvas";
   canvas.setAttribute("aria-hidden", "true");
   document.body.prepend(canvas);
-  const ctx = canvas.getContext("2d");
+  const flowOn = shown(canvas);
+  if (!flowOn) canvas.remove();
+  const ctx = flowOn ? canvas.getContext("2d") : null;
 
   if (ctx) {
     const BLUE = "57,75,212", INK = "52,52,52";
@@ -601,19 +605,22 @@
     glow.className = "cursor-glow";
     glow.setAttribute("aria-hidden", "true");
     document.body.appendChild(glow);
-    let gx = -999, gy = -999, tx = -999, ty = -999, gFrame = 0;
-    const follow = () => {
-      gx += (tx - gx) * .14; gy += (ty - gy) * .14;
-      glow.style.setProperty("--cx", gx.toFixed(1) + "px");
-      glow.style.setProperty("--cy", gy.toFixed(1) + "px");
-      gFrame = Math.abs(tx - gx) + Math.abs(ty - gy) > .5 ? requestAnimationFrame(follow) : 0;
-    };
-    window.addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY;
-      glow.classList.add("is-on");
-      if (!gFrame) gFrame = requestAnimationFrame(follow);
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+    if (!shown(glow)) glow.remove();
+    else {
+      let gx = -999, gy = -999, tx = -999, ty = -999, gFrame = 0;
+      const follow = () => {
+        gx += (tx - gx) * .14; gy += (ty - gy) * .14;
+        glow.style.setProperty("--cx", gx.toFixed(1) + "px");
+        glow.style.setProperty("--cy", gy.toFixed(1) + "px");
+        gFrame = Math.abs(tx - gx) + Math.abs(ty - gy) > .5 ? requestAnimationFrame(follow) : 0;
+      };
+      window.addEventListener("pointermove", (e) => {
+        tx = e.clientX; ty = e.clientY;
+        glow.classList.add("is-on");
+        if (!gFrame) gFrame = requestAnimationFrame(follow);
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+    }
 
     $$(".button").forEach((button) => {
       button.addEventListener("pointermove", (e) => {
@@ -795,11 +802,15 @@
   if (reduce) return;
 
   /* 8. Interactive background: connecting particle network that reacts to the pointer */
+  // Layers the stylesheet hides (bold.css hides all three) are removed, so no frame loop runs for them.
+  const shown = (el) => getComputedStyle(el).display !== "none";
   const net = document.createElement("canvas");
   net.className = "net-canvas";
   net.setAttribute("aria-hidden", "true");
   document.body.prepend(net);
-  const nctx = net.getContext("2d");
+  const netOn = shown(net) && !reduce;
+  if (!netOn) net.remove();
+  const nctx = netOn ? net.getContext("2d") : null;
   const dots = document.createElement("div");
   dots.className = "dot-field";
   dots.setAttribute("aria-hidden", "true");
@@ -807,6 +818,9 @@
   grain.className = "grain";
   grain.setAttribute("aria-hidden", "true");
   document.body.append(dots, grain);
+  const dotsOn = shown(dots);
+  if (!dotsOn) dots.remove();
+  if (!shown(grain)) grain.remove();
 
   const ptr = { x: -9999, y: -9999, on: false };
   if (nctx) {
@@ -862,16 +876,24 @@
     build();
     let rt = 0;
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); }, { passive: true });
-    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(render); });
+    document.addEventListener("visibilitychange", () => {
+      const was = running;
+      running = !document.hidden;
+      if (running && !was) requestAnimationFrame(render);   // never start a second loop
+    });
     requestAnimationFrame(render);
   }
 
   /* 9. Cursor system (mouse only): dot, trailing ring, comet tail, click ripple */
-  const orbit = document.querySelector(".hero-orbit");
+  const found = document.querySelector(".hero-orbit");
+  const orbit = found && shown(found) ? found : null;
+  // --px/--py on <html> only feed the dot field; writing them on every move restyles the whole page.
   window.addEventListener("pointermove", (e) => {
     ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
-    root.style.setProperty("--px", e.clientX + "px");
-    root.style.setProperty("--py", e.clientY + "px");
+    if (dotsOn) {
+      root.style.setProperty("--px", e.clientX + "px");
+      root.style.setProperty("--py", e.clientY + "px");
+    }
     if (orbit) {
       orbit.style.setProperty("--ox", ((e.clientX / window.innerWidth - .5) * 2).toFixed(3));
       orbit.style.setProperty("--oy", ((e.clientY / window.innerHeight - .5) * 2).toFixed(3));
