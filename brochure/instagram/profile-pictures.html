@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FYND Creative Academy – Instagram profile pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,900&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--paper:#FEF7EE;--gold:#F4BC41;--coral:#DE5235;--royal:#3153BE;--sky:#7FC7E4;--olive:#7F982D}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.pp{width:1080px;height:1080px;position:relative;overflow:hidden;display:grid;place-items:center}
+.pp img.mark{width:560px;height:auto;position:relative;z-index:2}
+
+/* A — ink */
+#ink{background:var(--ink)}
+#ink .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 3px,transparent 3.5px);background-size:54px 54px}
+
+/* B — paper grid */
+#paper{background-color:var(--paper);
+  background-image:linear-gradient(rgba(23,23,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(23,23,23,.07) 2px,transparent 2px);
+  background-size:90px 90px;background-position:-1px -1px}
+
+/* C — gold */
+#gold{background:var(--gold)}
+#gold .tile{position:absolute;width:700px;height:700px;border-radius:120px;background:#fff;border:10px solid var(--ink);box-shadow:24px 24px 0 0 var(--ink);transform:rotate(-6deg)}
+#gold img.mark{width:500px}
+
+/* D — ring badge */
+#ring{background:var(--ink)}
+#ring .disc{position:absolute;width:1000px;height:1000px;border-radius:50%;
+  background:conic-gradient(var(--coral) 0 25%,var(--gold) 0 50%,var(--olive) 0 75%,var(--royal) 0)}
+#ring .inner{position:absolute;width:720px;height:720px;border-radius:50%;background:var(--paper);border:10px solid var(--ink)}
+#ring svg.txt{position:absolute;width:1000px;height:1000px;z-index:3}
+#ring img.mark{width:430px}
+</style>
+</head>
+<body>
+  <div class="pp" id="ink"><div class="dots"></div><img class="mark" src="../../assets/logo/fynd-mark-colour.png" alt="FYND"></div>
+  <div class="pp" id="paper"><img class="mark" src="../../assets/logo/fynd-mark-colour.png" alt="FYND"></div>
+  <div class="pp" id="gold"><div class="tile"></div><img class="mark" src="../../assets/logo/fynd-mark-colour.png" alt="FYND" style="transform:rotate(-6deg)"></div>
+  <div class="pp" id="ring">
+    <div class="disc"></div><div class="inner"></div>
+    <svg class="txt" viewBox="0 0 1000 1000">
+      <defs><path id="circ" d="M500,500 m-410,0 a410,410 0 1,1 820,0 a410,410 0 1,1 -820,0"/></defs>
+      <text font-family="Archivo" font-style="italic" font-weight="900" font-stretch="125%" font-size="78" letter-spacing="6" fill="#171717">
+        <textPath href="#circ" startOffset="0">CREATIVE ACADEMY ★ CREATIVE ACADEMY ★</textPath>
+      </text>
+    </svg>
+    <img class="mark" src="../../assets/logo/fynd-mark-colour.png" alt="FYND">
+  </div>
+</body>
+</html>

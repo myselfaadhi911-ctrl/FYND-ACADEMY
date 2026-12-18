@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FYND Creative Academy – Influencer &amp; Personal Branding Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,800;1,125,900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171717;--paper:#FEF7EE;--grid:rgba(23,23,23,.06);
+  --gold:#F4BC41;--coral:#DE5235;--royal:#3153BE;--sky:#7FC7E4;--olive:#7F982D;
+  --sh:4px 4px 0 0 var(--ink);--sh-sm:2px 2px 0 0 var(--ink);--sh-lg:6px 6px 0 0 var(--ink);
+  --display:"Archivo","Arial Black",sans-serif;--body:"Poppins",Arial,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 12px/1.5 var(--body);color:var(--ink);background:#ccc}
+.page{
+  width:210mm;height:297mm;overflow:hidden;position:relative;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:31px 31px;background-position:-1px -1px;
+  padding:26px 38px 0;display:flex;flex-direction:column;
+  page-break-after:always;break-after:page;
+}
+.page:last-child{page-break-after:auto;break-after:auto}
+
+/* ---------- Header pill ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--ink);border-radius:999px;padding:9px 10px 9px 18px;color:#fff;
+  box-shadow:0 8px 22px rgba(23,23,23,.16);
+}
+.lockup{display:flex;align-items:center;gap:10px}
+.lockup img{height:30px;width:auto;display:block}
+.lockup span{display:block;padding-left:10px;border-left:2px solid #fff;font:700 11.5px/1.05 var(--body);letter-spacing:-.01em}
+.top .tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 10px/1 var(--body);letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- Footer ---------- */
+.foot{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  border-top:2px solid var(--ink);padding:11px 0 20px;font:500 9.5px/1 var(--body);
+}
+.foot .num{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;box-shadow:var(--sh-sm);font-weight:600}
+
+/* ---------- Type ---------- */
+.display{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.035em;line-height:.94}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;
+  background:#fff;box-shadow:var(--sh-sm);font:600 9.5px/1 var(--body);letter-spacing:.02em;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink)}
+.kicker{font:600 9.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- Module heading ---------- */
+.mod{margin-top:30px}
+.mod-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.mod-num{
+  flex:none;width:74px;height:74px;border-radius:20px;border:2px solid var(--ink);box-shadow:var(--sh);
+  display:grid;place-items:center;font-size:36px;padding-right:3px;
+}
+.mod-head h2{font-size:36px}
+.lede{font:500 13px/1.5 var(--body);max-width:580px;margin:10px 0 18px 90px}
+
+/* ---------- Cards ---------- */
+.card{border:2px solid var(--ink);border-radius:20px;box-shadow:var(--sh-lg);background:#fff;padding:20px 22px;position:relative}
+.card h3{font:700 18px/1.15 var(--body);letter-spacing:-.01em;margin:8px 0 12px}
+.card.ink{background:var(--ink);color:#fff}
+.card.gold{background:var(--gold)}.card.sky{background:var(--sky)}
+.card.coral{background:var(--coral);color:#fff}.card.royal{background:var(--royal);color:#fff}.card.olive{background:var(--olive);color:#fff}
+.bg-gold{background:var(--gold)}.bg-sky{background:var(--sky)}.bg-coral{background:var(--coral);color:#fff}
+.bg-royal{background:var(--royal);color:#fff}.bg-olive{background:var(--olive);color:#fff}.bg-ink{background:var(--ink);color:var(--gold)}.bg-white{background:#fff}
+
+ul.ticks{list-style:none;display:grid;gap:7px}
+ul.ticks li{position:relative;padding-left:20px;font-size:12px;line-height:1.4}
+ul.ticks li::before{
+  content:"";position:absolute;left:0;top:3px;width:11px;height:11px;border-radius:3px;
+  border:1.5px solid currentColor;background:var(--gold);
+}
+.card.ink ul.ticks li::before,.card.coral ul.ticks li::before,.card.royal ul.ticks li::before,.card.olive ul.ticks li::before{background:transparent;border-color:currentColor}
+.card.gold ul.ticks li::before,.card.sky ul.ticks li::before{background:#fff;border-color:var(--ink)}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+.sticker{
+  position:absolute;top:-12px;right:14px;transform:rotate(6deg);
+  background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);
+  padding:5px 10px;font:700 8.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ================= PAGE 1 — COVER ================= */
+.cover-hero{position:relative;margin-top:44px}
+.cover-hero h1{font-size:80px;line-height:.9}
+.cover-hero h1 .royal{color:var(--royal)}
+.cover-hero h1 .coral{color:var(--coral)}
+.badge4{
+  position:absolute;right:6px;top:190px;width:170px;height:170px;border-radius:50%;
+  background:var(--gold);border:2.5px solid var(--ink);box-shadow:var(--sh-lg);transform:rotate(-8deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.badge4 b{font-size:88px;line-height:.8;padding-right:6px}
+.badge4 span{font:700 11px/1 var(--body);letter-spacing:.22em;margin-top:8px}
+.cover-intro{font:500 14.5px/1.55 var(--body);max-width:460px;margin-top:30px}
+.learn-label{display:flex;align-items:center;justify-content:space-between;margin:48px 0 18px}
+.learn-label h2{font-size:26px}
+.learn{grid-template-columns:repeat(4,1fr);gap:18px}
+.learn .card{height:150px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.learn .card b{font-size:34px}
+.learn .card p{font:700 14px/1.2 var(--body)}
+.cta-bar{
+  margin-top:auto;margin-bottom:28px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 20px 18px 24px;
+  display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh-lg);border:2px solid var(--ink);
+}
+.cta-bar h3{font-size:28px;color:#fff}
+.cta-bar h3 span{color:var(--gold)}
+.cta-bar .pill{background:var(--gold);font-size:10.5px;padding:9px 16px;box-shadow:none;border-color:var(--gold)}
+
+/* ================= PAGE 2 ================= */
+.funnel-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch}
+.funnel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px 18px}
+.funnel div{
+  border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);text-align:center;
+  font:700 13px/1 var(--body);padding:13px 0;
+}
+.funnel p{font-size:12px;line-height:1.45;margin-top:8px;text-align:center}
+.tool .kicker{opacity:.85}
+
+/* ================= PAGE 4 ================= */
+.meta{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;padding:24px}
+.meta h3{font-size:22px;margin:0}
+.meta .inner{border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-sm);color:var(--ink)}
+.meta .inner h4{font:700 14px/1.2 var(--body);margin-bottom:9px}
+
+/* ================= PAGE 5 ================= */
+.gads{grid-template-columns:repeat(3,1fr);gap:14px}
+.gads .card{padding:13px 14px;border-radius:16px;box-shadow:var(--sh)}
+.gads .card h4{font:700 12.5px/1.2 var(--body);margin-bottom:5px;display:flex;gap:7px;align-items:baseline}
+.gads .card h4 i{font-style:normal;font:700 9.5px/1 var(--body);color:var(--coral);letter-spacing:.04em}
+.gads .card p{font-size:11px;line-height:1.38;opacity:.88}
+.ecom{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+
+/* ================= PAGE 6 ================= */
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{border:2px solid var(--ink);border-radius:999px;padding:11px 18px;box-shadow:var(--sh-sm);font:600 13px/1 var(--body);background:#fff}
+.join{background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:var(--sh-lg);padding:28px;position:relative;overflow:hidden}
+.join h2{font-size:46px;color:#fff}
+.join > p{font:600 12.5px/1.4 var(--body);margin:8px 0 18px}
+.contact{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+.contact div{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-sm)}
+.contact .kicker{color:var(--coral);margin-bottom:6px;display:block}
+.contact b{font:700 15px/1.2 var(--body)}
+.join .mark{position:absolute;right:26px;top:26px;height:80px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 8px;box-shadow:var(--sh-sm)}
+.spread > .mod + .mod,.spread > .join{margin-top:auto!important;padding-top:30px}
+.spread .foot{margin-top:auto;padding-top:11px}
+.spread-4 .meta{padding:28px;margin-top:6px}
+.spread-4 .g2{margin-top:32px!important;row-gap:28px}
+.spread-4 .g2 .card{padding:24px 24px}
+.p3 .mod + .mod{margin-top:50px!important}
+.p3 .g3 .card{padding:24px 22px 26px}
+.p3 .g3 h3.display{font-size:40px!important;margin:10px 0 16px!important}
+.p3 ul.ticks{gap:10px!important}
+.p3 .g2 .card{padding:24px}
+.p3 .g2 ul.ticks{gap:9px!important}
+/* ---------- Influencer edition extras ---------- */
+.learn6{grid-template-columns:repeat(3,1fr)}
+.learn6 .card{height:138px}
+.social-stick{
+  position:absolute;display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;
+  box-shadow:var(--sh);padding:8px 14px;font:700 12px/1 var(--body);background:#fff;
+}
+.ico{width:16px;height:16px;flex:none;display:block}
+.included{display:flex;gap:10px;margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .card{padding:14px 14px 16px;border-radius:18px;box-shadow:var(--sh)}
+.steps .card h3{font-size:16px;margin:6px 0 4px}
+.steps .card p{font-size:11px;line-height:1.35}
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.note{margin-top:16px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;font:600 11.5px/1.3 var(--body);display:flex;gap:10px;align-items:center}
+.note b{color:var(--gold)}
+.flow{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.flow div{flex:1;text-align:center;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);padding:13px 0;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:17px;letter-spacing:-.02em}
+.flow span{font:700 18px/1 var(--body)}
+.inc-card{display:flex;align-items:center;gap:14px}
+.inc-card .ic{width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;flex:none;box-shadow:var(--sh-sm)}
+.ip3 .mod + .mod{margin-top:64px!important}
+.ip3 .flow{margin:6px 0 22px}.ip3 .flow div{padding:17px 0;font-size:19px}
+.ip3 .card ul.ticks{gap:12px!important}
+.ip3 .lede{margin-bottom:22px}
+.ip4 .mod{margin-top:22px}.ip4 .mod + .mod{margin-top:18px!important}
+.ip4 .lede{margin:8px 0 12px 90px}
+.ip4 .g2 .card{padding:16px 20px}
+.ip4 .g2 .card h3{margin:6px 0 9px}
+.ip4 ul.ticks{gap:5px}
+.ip4 .join{margin-top:20px!important;padding:22px 24px}
+.ip4 .join h2{font-size:34px}
+.ip4 .join > p{margin:6px 0 14px}
+.ip4 .join .mark{height:60px;top:20px}
+.ip4 .contact{gap:10px}.ip4 .contact div{padding:11px 14px}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<section class="page">
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Course Brochure</div>
+  </header>
+
+  <div class="cover-hero">
+    <span class="pill"><span class="dot"></span>Admissions open</span>
+    <h1 class="display" style="margin-top:18px">Influencer<br><span class="coral">&amp; Personal</span><br><span class="royal">Branding</span></h1>
+    <div class="badge4"><b class="display">3</b><span>MONTHS</span></div>
+    <span class="social-stick" style="left:170px;top:-4px;transform:rotate(-4deg);background:var(--sky)">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#171717"/></svg>Reels</span>
+    <span class="social-stick" style="left:268px;top:-2px;transform:rotate(5deg);background:var(--coral);color:#fff">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.8 4.5c2.1 0 3.7 1.2 5.2 3 1.5-1.8 3.1-3 5.2-3 3.6 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z" fill="#fff" stroke="#171717" stroke-width="1.6"/></svg>Likes</span>
+  </div>
+  <p class="cover-intro">Build your own brand, grow on social media and learn how influencer marketing works. Self-learning videos and study material included.</p>
+  <div class="included">
+    <span class="pill" style="background:var(--gold)"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#fff" stroke="#171717" stroke-width="2"/><path d="M10 9v6l5-3z" fill="#171717"/></svg>Self-learning videos</span>
+    <span class="pill"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5z" fill="#fff" stroke="#171717" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h8" stroke="#171717" stroke-width="2"/></svg>Study material</span>
+  </div>
+
+  <div class="learn-label">
+    <h2 class="display">What you will learn</h2>
+    <span class="pill">6 modules</span>
+  </div>
+  <div class="grid learn learn6">
+    <div class="card coral"><b class="display">01</b><p>Personal Branding</p></div>
+    <div class="card gold"><b class="display">02</b><p>Social Media Marketing</p></div>
+    <div class="card royal"><b class="display">03</b><p>Content &amp; Video Creation</p></div>
+    <div class="card sky"><b class="display">04</b><p>Influencer Marketing</p></div>
+    <div class="card"><b class="display" style="color:var(--olive)">05</b><p>Monetisation &amp; Brand Deals</p></div>
+    <div class="card ink"><b class="display" style="color:var(--gold)">06</b><p>AI Tools for Creators</p></div>
+  </div>
+
+  <div class="cta-bar">
+    <h3 class="display">Admissions <span>open</span></h3>
+    <span class="pill">+91 75109 00094 · fyndacademy.com</span>
+  </div>
+  <div class="foot" style="border:0"></div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Influencer &amp; Personal Branding</div>
+  </header>
+
+  <div class="mod">
+    <div class="mod-head"><div class="mod-num display bg-coral">01</div><h2 class="display">Personal Branding</h2></div>
+    <p class="lede">Become known for something. Build a brand people remember and trust.</p>
+    <div class="steps">
+      <div class="card gold"><span class="kicker">Step 1</span><h3>Discover</h3><p>Find your niche and strengths</p></div>
+      <div class="card sky"><span class="kicker">Step 2</span><h3>Position</h3><p>Decide what you stand for</p></div>
+      <div class="card coral"><span class="kicker">Step 3</span><h3>Present</h3><p>Shape your look, voice and profiles</p></div>
+      <div class="card olive"><span class="kicker">Step 4</span><h3>Grow</h3><p>Earn trust and authority</p></div>
+    </div>
+    <div class="card ink" style="margin-top:18px">
+      <span class="kicker" style="color:var(--gold)">What we cover</span>
+      <ul class="ticks list2" style="margin-top:12px">
+        <li>Finding your niche and strengths</li><li>Profile and bio optimisation</li>
+        <li>Brand story and positioning</li><li>Portfolio and personal website basics</li>
+        <li>Brand voice and visual identity</li><li>Building trust and authority online</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mod" style="margin-top:24px">
+    <div class="mod-head"><div class="mod-num display bg-gold">02</div><h2 class="display">Social Media Marketing</h2></div>
+    <p class="lede" style="margin-bottom:14px">Learn each platform properly, then grow your audience with a plan.</p>
+    <div class="grid g2" style="gap:16px 20px">
+      <div class="card"><span class="kicker" style="color:var(--coral)">Reach and reels</span><h3>Instagram</h3>
+        <ul class="ticks"><li>Reels, stories and carousels</li><li>Hashtags, reach and growth</li><li>Profile and highlights setup</li></ul></div>
+      <div class="card coral"><span class="kicker">Video and search</span><h3>YouTube</h3>
+        <ul class="ticks"><li>Shorts and long videos</li><li>Titles, thumbnails and SEO</li><li>Channel setup and growth</li></ul></div>
+      <div class="card royal"><span class="kicker">Professional network</span><h3>LinkedIn</h3>
+        <ul class="ticks"><li>Profile that gets noticed</li><li>Posts, articles and networking</li><li>Personal brand for careers</li></ul></div>
+      <div class="card sky"><span class="kicker">Community</span><h3>Facebook &amp; WhatsApp</h3>
+        <ul class="ticks"><li>Pages and groups</li><li>WhatsApp channels and broadcasts</li><li>Engaging a local audience</li></ul></div>
+    </div>
+    <div class="note"><b>Across every platform:</b> content calendars, audience growth, engagement and analytics.</div>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · 3-Month Influencer &amp; Personal Branding Course</span><span class="num">2 / 4</span></div>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="page ip3">
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Influencer &amp; Personal Branding</div>
+  </header>
+
+  <div class="mod" style="margin-top:34px">
+    <div class="mod-head"><div class="mod-num display bg-royal">03</div><h2 class="display">Content &amp;<br>Video Creation</h2></div>
+    <p class="lede">Learn to create videos and posts with just a phone, and do it consistently.</p>
+    <div class="flow">
+      <div class="bg-gold">Script</div><span>&rarr;</span>
+      <div class="bg-sky">Shoot</div><span>&rarr;</span>
+      <div class="bg-coral">Edit</div><span>&rarr;</span>
+      <div class="bg-olive">Publish</div>
+    </div>
+    <div class="card" style="padding:22px 24px">
+      <span class="kicker" style="color:var(--royal)">Phone-first creation</span>
+      <h3>From idea to posted</h3>
+      <ul class="ticks list2" style="gap:10px 24px">
+        <li>Scripting and storytelling</li><li>Editing for reels and long videos</li>
+        <li>Phone shooting: light, sound and framing</li><li>Thumbnails, captions and hooks</li>
+        <li>Speaking confidently on camera</li><li>Posting schedule and repurposing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mod" style="margin-top:44px">
+    <div class="mod-head"><div class="mod-num display bg-sky">04</div><h2 class="display">Influencer Marketing</h2></div>
+    <p class="lede">Understand both sides of the deal: being the influencer and hiring one.</p>
+    <div class="grid g2">
+      <div class="card gold" style="padding:24px">
+        <span class="sticker" style="background:var(--coral)">For creators</span>
+        <span class="kicker">Be the face</span>
+        <h3 class="display" style="font-size:24px;margin:10px 0 14px">As an influencer</h3>
+        <ul class="ticks" style="gap:9px"><li>Choosing a niche and building an audience</li><li>Media kit and profile for brands</li><li>Collaborations and outreach</li><li>Pricing and negotiation</li><li>Working with agencies</li></ul>
+      </div>
+      <div class="card royal" style="padding:24px">
+        <span class="sticker" style="background:var(--gold);color:var(--ink)">For marketers</span>
+        <span class="kicker">Run the campaign</span>
+        <h3 class="display" style="font-size:24px;margin:10px 0 14px;color:#fff">As a brand</h3>
+        <ul class="ticks" style="gap:9px"><li>Finding the right influencers</li><li>Campaign planning and briefs</li><li>Micro and macro influencers</li><li>Contracts and deliverables</li><li>Tracking results and ROI</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · 3-Month Influencer &amp; Personal Branding Course</span><span class="num">3 / 4</span></div>
+</section>
+
+<!-- ================= PAGE 4 (drafted: missing from source PDF) ================= -->
+<section class="page ip4">
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Influencer &amp; Personal Branding</div>
+  </header>
+
+  <div class="mod">
+    <div class="mod-head"><div class="mod-num display bg-olive">05</div><h2 class="display">Monetisation &amp;<br>Brand Deals</h2></div>
+    <p class="lede">Turn your audience into income, and handle brand deals like a professional.</p>
+    <div class="grid g2">
+      <div class="card"><span class="kicker" style="color:var(--olive)">Ways to earn</span><h3>Income streams</h3>
+        <ul class="ticks"><li>Sponsored posts and brand deals</li><li>Affiliate marketing</li><li>Platform monetisation programmes</li><li>Selling digital products and courses</li></ul></div>
+      <div class="card olive"><span class="kicker">Close the deal</span><h3>Working with brands</h3>
+        <ul class="ticks"><li>Media kit and rate card</li><li>Pitching brands with confidence</li><li>Negotiation and contracts</li><li>Delivering and reporting results</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mod" style="margin-top:24px">
+    <div class="mod-head"><div class="mod-num display bg-ink">06</div><h2 class="display">AI Tools for Creators</h2></div>
+    <p class="lede">Create more in less time, with AI helping from idea to upload.</p>
+    <div class="grid g2">
+      <div class="card gold"><span class="kicker">Ideas and words</span><h3>Plan and write</h3>
+        <ul class="ticks"><li>Content ideas and scripts with ChatGPT and Claude</li><li>Captions, hooks and hashtags</li><li>Content calendars and repurposing</li></ul></div>
+      <div class="card ink"><span class="kicker" style="color:var(--gold)">Look and sound</span><h3>Design and edit</h3>
+        <ul class="ticks"><li>Thumbnails and posts with Canva AI</li><li>AI video editing and auto-captions</li><li>Voiceovers and subtitles</li></ul></div>
+    </div>
+  </div>
+
+  <div class="join" style="margin-top:28px">
+    <img class="mark" src="../assets/logo/fynd-mark-colour.png" alt="FYND">
+    <span class="pill" style="color:var(--ink)"><span class="dot" style="background:var(--gold)"></span>Admissions open</span>
+    <h2 class="display" style="margin-top:12px">Start building<br>your brand</h2>
+    <p>3 months. 6 modules. Self-learning videos and study material included.</p>
+    <div class="contact" style="grid-template-columns:1.15fr 1fr 1fr">
+      <div><span class="kicker">Phone / WhatsApp</span><b>+91 75109 00094</b></div>
+      <div><span class="kicker">Website</span><b>fyndacademy.com</b></div>
+      <div><span class="kicker">Next batch</span><b>[BATCH DATE]</b></div>
+      <div style="grid-column:1/-1"><span class="kicker">Address</span><b style="font-size:13.5px;line-height:1.4">1st Floor, Dharani Tower, Near Moosakutty Bus Stand, Pattambi Road,<br>Perinthalmanna, Malappuram, Keralam 679322</b></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · 3-Month Influencer &amp; Personal Branding Course</span><span class="num">4 / 4</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FYND Creative Academy – Creative Marketing Pro (6-Month Program)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,800;1,125,900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171717;--paper:#FEF7EE;--grid:rgba(23,23,23,.06);
+  --gold:#F4BC41;--coral:#DE5235;--royal:#3153BE;--sky:#7FC7E4;--olive:#7F982D;
+  --sh:4px 4px 0 0 var(--ink);--sh-sm:2px 2px 0 0 var(--ink);--sh-lg:6px 6px 0 0 var(--ink);
+  --display:"Archivo","Arial Black",sans-serif;--body:"Poppins",Arial,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 12px/1.5 var(--body);color:var(--ink);background:#ccc}
+.page{
+  width:210mm;height:297mm;overflow:hidden;position:relative;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:31px 31px;background-position:-1px -1px;
+  padding:26px 38px 0;display:flex;flex-direction:column;
+  page-break-after:always;break-after:page;
+}
+.page:last-child{page-break-after:auto;break-after:auto}
+
+/* ---------- Header pill ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--ink);border-radius:999px;padding:9px 10px 9px 18px;color:#fff;
+  box-shadow:0 8px 22px rgba(23,23,23,.16);
+}
+.lockup{display:flex;align-items:center;gap:10px}
+.lockup img{height:30px;width:auto;display:block}
+.lockup span{display:block;padding-left:10px;border-left:2px solid #fff;font:700 11.5px/1.05 var(--body);letter-spacing:-.01em}
+.top .tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 10px/1 var(--body);letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- Footer ---------- */
+.foot{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  border-top:2px solid var(--ink);padding:11px 0 20px;font:500 9.5px/1 var(--body);
+}
+.foot .num{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;box-shadow:var(--sh-sm);font-weight:600}
+
+/* ---------- Type ---------- */
+.display{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.035em;line-height:.94}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;
+  background:#fff;box-shadow:var(--sh-sm);font:600 9.5px/1 var(--body);letter-spacing:.02em;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink)}
+.kicker{font:600 9.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- Module heading ---------- */
+.mod{margin-top:30px}
+.mod-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.mod-num{
+  flex:none;width:74px;height:74px;border-radius:20px;border:2px solid var(--ink);box-shadow:var(--sh);
+  display:grid;place-items:center;font-size:36px;padding-right:3px;
+}
+.mod-head h2{font-size:36px}
+.lede{font:500 13px/1.5 var(--body);max-width:580px;margin:10px 0 18px 90px}
+
+/* ---------- Cards ---------- */
+.card{border:2px solid var(--ink);border-radius:20px;box-shadow:var(--sh-lg);background:#fff;padding:20px 22px;position:relative}
+.card h3{font:700 18px/1.15 var(--body);letter-spacing:-.01em;margin:8px 0 12px}
+.card.ink{background:var(--ink);color:#fff}
+.card.gold{background:var(--gold)}.card.sky{background:var(--sky)}
+.card.coral{background:var(--coral);color:#fff}.card.royal{background:var(--royal);color:#fff}.card.olive{background:var(--olive);color:#fff}
+.bg-gold{background:var(--gold)}.bg-sky{background:var(--sky)}.bg-coral{background:var(--coral);color:#fff}
+.bg-royal{background:var(--royal);color:#fff}.bg-olive{background:var(--olive);color:#fff}.bg-ink{background:var(--ink);color:var(--gold)}.bg-white{background:#fff}
+
+ul.ticks{list-style:none;display:grid;gap:7px}
+ul.ticks li{position:relative;padding-left:20px;font-size:12px;line-height:1.4}
+ul.ticks li::before{
+  content:"";position:absolute;left:0;top:3px;width:11px;height:11px;border-radius:3px;
+  border:1.5px solid currentColor;background:var(--gold);
+}
+.card.ink ul.ticks li::before,.card.coral ul.ticks li::before,.card.royal ul.ticks li::before,.card.olive ul.ticks li::before{background:transparent;border-color:currentColor}
+.card.gold ul.ticks li::before,.card.sky ul.ticks li::before{background:#fff;border-color:var(--ink)}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+.sticker{
+  position:absolute;top:-12px;right:14px;transform:rotate(6deg);
+  background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);
+  padding:5px 10px;font:700 8.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ================= PAGE 1 — COVER ================= */
+.cover-hero{position:relative;margin-top:44px}
+.cover-hero h1{font-size:80px;line-height:.9}
+.cover-hero h1 .royal{color:var(--royal)}
+.cover-hero h1 .coral{color:var(--coral)}
+.badge4{
+  position:absolute;right:6px;top:190px;width:170px;height:170px;border-radius:50%;
+  background:var(--gold);border:2.5px solid var(--ink);box-shadow:var(--sh-lg);transform:rotate(-8deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.badge4 b{font-size:88px;line-height:.8;padding-right:6px}
+.badge4 span{font:700 11px/1 var(--body);letter-spacing:.22em;margin-top:8px}
+.cover-intro{font:500 14.5px/1.55 var(--body);max-width:460px;margin-top:30px}
+.learn-label{display:flex;align-items:center;justify-content:space-between;margin:48px 0 18px}
+.learn-label h2{font-size:26px}
+.learn{grid-template-columns:repeat(4,1fr);gap:18px}
+.learn .card{height:150px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.learn .card b{font-size:34px}
+.learn .card p{font:700 14px/1.2 var(--body)}
+.cta-bar{
+  margin-top:auto;margin-bottom:28px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 20px 18px 24px;
+  display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh-lg);border:2px solid var(--ink);
+}
+.cta-bar h3{font-size:28px;color:#fff}
+.cta-bar h3 span{color:var(--gold)}
+.cta-bar .pill{background:var(--gold);font-size:10.5px;padding:9px 16px;box-shadow:none;border-color:var(--gold)}
+
+/* ================= PAGE 2 ================= */
+.funnel-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:stretch}
+.funnel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px 18px}
+.funnel div{
+  border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);text-align:center;
+  font:700 13px/1 var(--body);padding:13px 0;
+}
+.funnel p{font-size:12px;line-height:1.45;margin-top:8px;text-align:center}
+.tool .kicker{opacity:.85}
+
+/* ================= PAGE 4 ================= */
+.meta{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;padding:24px}
+.meta h3{font-size:22px;margin:0}
+.meta .inner{border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-sm);color:var(--ink)}
+.meta .inner h4{font:700 14px/1.2 var(--body);margin-bottom:9px}
+
+/* ================= PAGE 5 ================= */
+.gads{grid-template-columns:repeat(3,1fr);gap:14px}
+.gads .card{padding:13px 14px;border-radius:16px;box-shadow:var(--sh)}
+.gads .card h4{font:700 12.5px/1.2 var(--body);margin-bottom:5px;display:flex;gap:7px;align-items:baseline}
+.gads .card h4 i{font-style:normal;font:700 9.5px/1 var(--body);color:var(--coral);letter-spacing:.04em}
+.gads .card p{font-size:11px;line-height:1.38;opacity:.88}
+.ecom{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+
+/* ================= PAGE 6 ================= */
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{border:2px solid var(--ink);border-radius:999px;padding:11px 18px;box-shadow:var(--sh-sm);font:600 13px/1 var(--body);background:#fff}
+.join{background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:26px;box-shadow:var(--sh-lg);padding:28px;position:relative;overflow:hidden}
+.join h2{font-size:46px;color:#fff}
+.join > p{font:600 12.5px/1.4 var(--body);margin:8px 0 18px}
+.contact{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+.contact div{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--sh-sm)}
+.contact .kicker{color:var(--coral);margin-bottom:6px;display:block}
+.contact b{font:700 15px/1.2 var(--body)}
+.join .mark{position:absolute;right:26px;top:26px;height:80px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 8px;box-shadow:var(--sh-sm)}
+.spread > .mod + .mod,.spread > .join{margin-top:auto!important;padding-top:30px}
+.spread .foot{margin-top:auto;padding-top:11px}
+.spread-4 .meta{padding:28px;margin-top:6px}
+.spread-4 .g2{margin-top:32px!important;row-gap:28px}
+.spread-4 .g2 .card{padding:24px 24px}
+.p3 .mod + .mod{margin-top:50px!important}
+.p3 .g3 .card{padding:24px 22px 26px}
+.p3 .g3 h3.display{font-size:40px!important;margin:10px 0 16px!important}
+.p3 ul.ticks{gap:10px!important}
+.p3 .g2 .card{padding:24px}
+.p3 .g2 ul.ticks{gap:9px!important}
+/* ---------- Graphic design edition extras ---------- */
+.page{padding-top:24px}
+.crop{position:absolute;width:16px;height:16px;border-color:var(--ink);border-style:solid;opacity:.55}
+.crop.tl{top:10px;left:10px;border-width:0 0 0 0;border-left-width:1.5px;border-top-width:1.5px}
+.crop.tr{top:10px;right:10px;border-width:0;border-right-width:1.5px;border-top-width:1.5px}
+.crop.bl{bottom:10px;left:10px;border-width:0;border-left-width:1.5px;border-bottom-width:1.5px}
+.crop.br{bottom:10px;right:10px;border-width:0;border-right-width:1.5px;border-bottom-width:1.5px}
+.sec{margin-top:22px}
+.sec-head{display:flex;align-items:center;gap:14px}
+.sec-head h2{font-size:30px}
+.sec-ico{flex:none;width:56px;height:56px;border-radius:16px;border:2px solid var(--ink);box-shadow:var(--sh);display:grid;place-items:center}
+.sec-ico svg{width:30px;height:30px}
+.sec-lede{font:500 11.5px/1.5 var(--body);margin:8px 0 14px 70px;max-width:600px}
+.swatches{display:flex;gap:5px;margin-left:auto}
+.swatches i{width:18px;height:18px;border:2px solid var(--ink);border-radius:5px;display:block}
+
+.tools{grid-template-columns:1fr 1fr;gap:16px 18px}
+.tools .card{padding:16px 18px}
+.tool-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.app{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;flex:none;box-shadow:var(--sh-sm);
+  font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:-.03em;padding-right:2px}
+.tool-top h3{margin:0;font-size:15px}
+.tool-top .kicker{display:block;margin-bottom:4px}
+.tools ul.ticks{gap:5px}
+.tools ul.ticks li{font-size:10.5px;line-height:1.38}
+.tools ul.ticks b{font-weight:700}
+
+.assign{grid-template-columns:1fr 1fr;gap:13px 16px}
+.assign .card{padding:13px 16px 14px;border-radius:18px;box-shadow:var(--sh);display:flex;gap:13px;align-items:flex-start}
+.assign .n{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;
+  font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-size:15px;padding-right:2px;background:#fff;color:var(--ink)}
+.assign h4{font:700 13px/1.2 var(--body);margin:2px 0 4px}
+.assign p{font-size:10.5px;line-height:1.4}
+
+.split{display:flex;height:46px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:var(--sh)}
+.split div{display:flex;align-items:center;justify-content:center;border-right:2px solid var(--ink);
+  font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-size:17px}
+.split div:last-child{border-right:0}
+.train{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.train .card{padding:13px 14px;border-radius:16px;box-shadow:var(--sh)}
+.train h4{font:700 12px/1.2 var(--body);margin:6px 0 5px;display:flex;align-items:center;gap:7px}
+.train h4 i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.train p{font-size:10px;line-height:1.4}
+.train .pct{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-size:24px;line-height:1}
+
+.outcomes{grid-template-columns:1fr 1fr;gap:11px 16px}
+.outcomes .card{padding:12px 15px;border-radius:16px;box-shadow:var(--sh)}
+.outcomes h4{font:700 12.5px/1.2 var(--body);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.outcomes h4 span{font:700 9.5px/1 var(--body);color:var(--coral)}
+.outcomes p{font-size:10.5px;line-height:1.4}
+.assess{border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--sh-lg);background:#fff}
+.assess .row{display:grid;grid-template-columns:170px 1fr;border-top:2px solid var(--ink)}
+.assess .row:first-child{border-top:0}
+.assess .row>div{padding:11px 16px;font-size:11px;line-height:1.4}
+.assess .row>div:first-child{font-weight:700;border-right:2px solid var(--ink)}
+.assess .hd>div{background:var(--ink);color:#fff;font:600 9.5px/1 var(--body)!important;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px!important}
+.notebox{margin-top:18px;background:var(--gold);border:2px solid var(--ink);border-radius:20px;box-shadow:var(--sh-lg);padding:15px 18px;font-size:11px;line-height:1.5}
+.notebox b.kicker{display:block;margin-bottom:6px}
+.mini-cta{margin-top:18px;background:var(--ink);color:#fff;border-radius:22px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:2px solid var(--ink);box-shadow:var(--sh-lg)}
+.mini-cta h3{font-size:22px;color:#fff}.mini-cta h3 span{color:var(--gold)}
+.mini-cta .info{text-align:right;font:500 10.5px/1.5 var(--body)}
+.mini-cta .info b{color:var(--gold);font-weight:700}
+.assign .n.bg-gold{background:var(--gold)}.assign .n.bg-coral{background:var(--coral)}.assign .n.bg-sky{background:var(--sky)}
+.tools ul.ticks{gap:6px}.tools ul.ticks li{font-size:11px;line-height:1.4}
+.tools .card{padding:18px 20px 20px}
+.tool-top{margin-bottom:13px}
+.gd-hero{position:relative;margin-top:30px}
+.gd-hero h1{font-size:90px;line-height:.86}
+.sel{position:relative;display:inline-block;padding:4px 10px 0 6px;margin-left:-6px}
+.sel::before{content:"";position:absolute;inset:-2px;border:2px dashed var(--royal)}
+.sel .h{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--royal)}
+.sel .h.a{top:-7px;left:-7px}.sel .h.b{top:-7px;right:-7px}.sel .h.c{bottom:-7px;left:-7px}.sel .h.d{bottom:-7px;right:-7px}
+.sel .h.e{top:-7px;left:50%;margin-left:-5px}.sel .h.f{bottom:-7px;left:50%;margin-left:-5px}
+.layer-tag{position:absolute;background:var(--royal);color:#fff;font:600 9.5px/1 var(--body);padding:5px 9px;border-radius:6px;border:2px solid var(--ink);white-space:nowrap}
+.cursor{position:absolute;width:30px;height:46px;image-rendering:pixelated}
+.gd-badge{position:absolute;right:20px;top:190px;width:150px;height:150px;border-radius:50%;background:var(--coral);color:#fff;
+  border:2.5px solid var(--ink);box-shadow:var(--sh-lg);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gd-badge b{font-size:76px;line-height:.8;padding-right:6px}
+.gd-badge span{font:700 11px/1 var(--body);letter-spacing:.22em;margin-top:8px}
+.palette{display:flex;border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:var(--sh);margin-top:34px}
+.palette div{flex:1;height:64px;border-right:2px solid var(--ink);display:flex;align-items:flex-end;padding:7px 9px;font:600 8.5px/1 var(--body);letter-spacing:.06em}
+.palette div:last-child{border-right:0}
+.apps4{grid-template-columns:repeat(4,1fr);gap:16px}
+.apps4 .card{padding:16px;height:164px;display:flex;flex-direction:column;justify-content:space-between}
+.apps4 .card p{font:700 14px/1.2 var(--body)}
+.apps4 .card small{display:block;font:500 10px/1.3 var(--body);margin-top:4px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.stats div{border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:var(--sh-sm);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.stats b{font-size:30px;line-height:1;padding-right:3px}
+.stats span{font:600 10.5px/1.2 var(--body)}
+/* ---------- Creative Marketing Pro extras ---------- */
+.cmp-hero{position:relative;margin-top:26px}
+.cmp-hero h1{font-size:88px;line-height:.86}
+.plus{display:inline-flex;align-items:center;gap:8px;margin-top:16px}
+.plus .pill{font-size:11px;padding:8px 14px}
+.plus b{font-size:22px}
+.badge6{position:absolute;right:24px;top:262px;width:160px;height:160px;border-radius:50%;background:var(--gold);
+  border:2.5px solid var(--ink);box-shadow:var(--sh-lg);transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.badge6 b{font-size:84px;line-height:.8;padding-right:6px}
+.badge6 span{font:700 11px/1 var(--body);letter-spacing:.22em;margin-top:8px}
+.phases{display:grid;grid-template-columns:2fr 4fr;gap:16px;margin-top:30px}
+.phase{border:2px solid var(--ink);border-radius:20px;box-shadow:var(--sh-lg);padding:18px 18px 20px}
+.phase .kicker{display:block;margin-bottom:6px}
+.phase h3{font-size:26px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:6px 10px;font:600 10.5px/1 var(--body)}
+.chips span i{font-style:normal;color:var(--coral);margin-right:4px}
+
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--sh-lg)}
+.road>div{padding:14px 12px 16px;border-right:2px solid var(--ink);min-height:150px}
+.road>div:last-child{border-right:0}
+.road .m{font-size:34px;line-height:1;display:block;padding-right:4px}
+.road .ml{font:600 9px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;display:block;margin:4px 0 10px}
+.road p{font:700 11.5px/1.3 var(--body)}
+.road small{display:block;font:500 9.5px/1.35 var(--body);margin-top:6px;opacity:.85}
+.road-key{display:grid;grid-template-columns:2fr 4fr;margin-top:10px;gap:0}
+.road-key div{font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:9px;border:2px solid var(--ink);border-radius:999px;margin:0 3px;box-shadow:var(--sh-sm)}
+.why{grid-template-columns:repeat(3,1fr);gap:16px}
+.why .card{padding:18px}
+.why .ic{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:var(--sh-sm);margin-bottom:10px}
+.why .ic svg{width:24px;height:24px}
+.why p{font-size:11px;line-height:1.45}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.statrow div{border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh);padding:14px 16px}
+.statrow b{font-size:46px;line-height:1;display:block;padding-right:4px}
+.statrow span{font:600 11px/1.2 var(--body)}
+
+.mods{grid-template-columns:1fr 1fr;gap:20px 20px}
+.mods .card{padding:20px 20px 22px}
+.mhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.mhead .num{flex:none;width:50px;height:50px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:var(--sh-sm);
+  font-family:var(--display);font-style:italic;font-weight:900;font-stretch:125%;font-size:21px;padding-right:2px;color:var(--ink)}
+.mhead .kicker{display:block;margin-bottom:4px}
+.mhead h3{margin:0;font-size:17px}
+.mods ul.ticks{gap:8px}
+.mods ul.ticks li{font-size:12px;line-height:1.4}
+.mods ul.ticks b{font-weight:700}
+.phase-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 8px}
+.phase-head h2{font-size:38px}
+.phase-head .pill{font-size:10.5px;padding:8px 14px}
+.phase-lede{font:500 13px/1.5 var(--body);margin-bottom:20px;max-width:620px}
+.asg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.asg span{border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:var(--sh-sm);padding:11px 12px;font:600 11px/1.15 var(--body);display:flex;align-items:center;gap:7px}
+.asg span i{font-style:normal;font-family:var(--display);font-weight:900;font-stretch:125%;color:var(--coral);font-size:13px}
+.capstone{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:var(--sh-lg);margin-top:4px}
+.capstone div{padding:18px 16px;border-right:2px solid var(--ink)}
+.capstone div:last-child{border-right:0}
+.capstone b{font-size:30px;display:block;line-height:1;margin-bottom:6px;padding-right:3px}
+.capstone p{font:600 12.5px/1.35 var(--body)}
+.note{margin-top:16px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 22px;font:600 12px/1.35 var(--body);border:2px solid var(--ink);box-shadow:var(--sh)}
+.note b{color:var(--gold)}
+.road>div{min-height:170px;padding:16px 13px 18px}
+.road p{font-size:12.5px}.road small{font-size:10.5px}
+.why p{font-size:12px}
+.outcomes .card{padding:16px 18px}.outcomes h4{font-size:14px;margin-bottom:6px}.outcomes p{font-size:12px}
+.outcomes{gap:16px 18px}
+.tools-row{gap:10px}.tools-row span{padding:10px 15px;font-size:12px;box-shadow:var(--sh-sm)}
+.tools-row span:nth-child(5n+1){background:var(--gold)}.tools-row span:nth-child(5n+3){background:var(--sky)}
+.who{gap:8px}.who span{padding:10px 11px;font-size:11px}
+.road>div{min-height:215px;padding-top:20px}.road .ml{margin-bottom:14px}
+.why .card{padding:22px 20px 24px}
+.ip6 .outcomes .card{padding:20px 20px 22px}
+.ip6 .join{margin-top:40px!important}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<section class="page">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Course Brochure</div>
+  </header>
+
+  <div class="cmp-hero">
+    <span class="pill"><span class="dot"></span>Admissions open · New 6-month program</span>
+    <h1 class="display" style="margin-top:20px">Creative<br><span class="sel" style="color:var(--royal)">Marketing<i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i><i class="h e"></i><i class="h f"></i></span><br><span style="color:var(--coral)">Pro</span></h1>
+    <img class="cursor" src="../assets/cursor/pixel-arrow.svg" alt="" style="left:688px;top:200px">
+    <div class="badge6"><b class="display">6</b><span>MONTHS</span></div>
+    <div class="plus">
+      <span class="pill" style="background:var(--gold)">Graphic Design</span><b class="display">+</b><span class="pill" style="background:var(--sky)">Digital Marketing</span>
+    </div>
+  </div>
+
+  <p class="cover-intro" style="max-width:520px;margin-top:20px">Design it, then market it. Two months of graphic design in Photoshop, Illustrator and InDesign, then four months of digital marketing: funnels, websites, SEO, social media, Meta and Google Ads, e-commerce and AI automation.</p>
+
+  <div class="phases">
+    <div class="phase bg-gold">
+      <span class="kicker">Phase 1 · Months 1–2</span>
+      <h3 class="display">Design</h3>
+      <div class="chips"><span><i>01</i>Photoshop</span><span><i>02</i>Illustrator</span><span><i>03</i>InDesign</span><span><i>04</i>File &amp; print</span></div>
+    </div>
+    <div class="phase bg-royal">
+      <span class="kicker">Phase 2 · Months 3–6</span>
+      <h3 class="display" style="color:#fff">Marketing</h3>
+      <div class="chips"><span><i>05</i>Funnels</span><span><i>06</i>Websites</span><span><i>07</i>SEO, GEO &amp; AEO</span><span><i>08</i>Social &amp; content</span><span><i>09</i>Paid social ads</span><span><i>10</i>Google Ads</span><span><i>11</i>E-commerce</span><span><i>12</i>AI &amp; automation</span></div>
+    </div>
+  </div>
+
+  <div class="statrow" style="margin-top:30px">
+    <div class="bg-white"><b class="display" style="color:var(--coral)">12</b><span>Modules</span></div>
+    <div class="bg-white"><b class="display" style="color:var(--royal)">3</b><span>Design apps</span></div>
+    <div class="bg-white"><b class="display" style="color:var(--olive)">8</b><span>Design assignments</span></div>
+    <div class="bg-ink" style="color:#fff"><b class="display" style="color:var(--gold)">1</b><span>Final portfolio</span></div>
+  </div>
+
+  <div class="cta-bar">
+    <h3 class="display">Admissions <span>open</span></h3>
+    <span class="pill">+91 75109 00094 · fyndacademy.com</span>
+  </div>
+  <div class="foot" style="border:0"></div>
+</section>
+
+<!-- ================= PAGE 2 — ROADMAP ================= -->
+<section class="page">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Creative Marketing Pro</div>
+  </header>
+
+  <div class="phase-head" style="margin-top:26px"><h2 class="display">Your 6-month<br>roadmap</h2><span class="pill">Design first, then market</span></div>
+  <p class="phase-lede">Every month builds on the last. The creatives you design in Phase 1 become the posts, ads and landing pages you launch in Phase 2.</p>
+
+  <div class="road">
+    <div class="bg-gold"><b class="display m">01</b><span class="ml">Month</span><p>Photoshop &amp; Illustrator</p><small>Image editing, vector design, logos and branding</small></div>
+    <div class="bg-gold"><b class="display m">02</b><span class="ml">Month</span><p>InDesign &amp; print</p><small>Brochures, catalogues, file formats and design portfolio</small></div>
+    <div class="bg-sky"><b class="display m">03</b><span class="ml">Month</span><p>Funnels &amp; websites</p><small>Marketing basics, WordPress and AI website builders</small></div>
+    <div class="bg-sky"><b class="display m">04</b><span class="ml">Month</span><p>SEO &amp; social</p><small>SEO, GEO, AEO, social media and content marketing</small></div>
+    <div class="bg-coral"><b class="display m">05</b><span class="ml">Month</span><p>Paid ads</p><small>Meta, Snapchat, LinkedIn, Telegram, ShareChat and Google Ads</small></div>
+    <div class="bg-olive"><b class="display m">06</b><span class="ml">Month</span><p>E-commerce &amp; AI</p><small>Online stores, AI tools, automation and final project</small></div>
+  </div>
+  <div class="road-key"><div class="bg-gold">Phase 1 · Design</div><div class="bg-royal">Phase 2 · Digital marketing</div></div>
+
+  <h2 class="display" style="font-size:26px;margin:40px 0 16px">Why design + marketing?</h2>
+  <div class="grid why">
+    <div class="card">
+      <div class="ic bg-gold"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#fff"/><path d="M14 7l3 3"/></svg></div>
+      <h3>Make your own creatives</h3><p>Design posts, stories, ad banners and brochures yourself, without waiting on a designer.</p>
+    </div>
+    <div class="card sky">
+      <div class="ic bg-coral"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round"><path d="M3 10v4h4l6 5V5L7 10z" fill="#fff"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></div>
+      <h3>Run the campaigns</h3><p>Put your designs to work in Meta and Google Ads, SEO, social media and e-commerce.</p>
+    </div>
+    <div class="card royal">
+      <div class="ic bg-gold"><svg viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" fill="#fff"/><path d="M8 7V5h8v2"/></svg></div>
+      <h3>Two skills, one portfolio</h3><p>Show employers and clients both your design work and the campaigns you ran with it.</p>
+    </div>
+  </div>
+
+  <h2 class="display" style="font-size:26px;margin:40px 0 16px">Who is this course for</h2>
+  <div class="who">
+    <span style="background:var(--gold)">Students</span><span>Job seekers</span><span style="background:var(--sky)">Business owners</span>
+    <span>Freelancers</span><span style="background:var(--olive);color:#fff">Working professionals</span><span style="background:var(--coral);color:#fff">Aspiring designers</span>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · Creative Marketing Pro · 6-Month Program</span><span class="num">2 / 6</span></div>
+</section>
+
+<!-- ================= PAGE 3 — PHASE 1 DESIGN ================= -->
+<section class="page">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Creative Marketing Pro</div>
+  </header>
+
+  <div class="phase-head"><h2 class="display">Phase 1 <span style="color:var(--coral)">Design</span></h2><span class="pill" style="background:var(--gold)">Months 1–2</span></div>
+  <p class="phase-lede">Learn the purpose of each tool and practise it on real design tasks. The focus is on understanding the workflow, not just memorising tools.</p>
+
+  <div class="grid mods">
+    <div class="card">
+      <div class="mhead"><div class="num bg-royal" style="color:#fff">01</div><div><span class="kicker" style="color:var(--royal)">Image editing &amp; raster design</span><h3>Adobe Photoshop</h3></div></div>
+      <ul class="ticks">
+        <li><b>Workspace</b> and essential tools: Move, Marquee, Lasso, Crop, Brush, Pen and Type</li>
+        <li><b>Layers and masks</b> for non-destructive editing</li>
+        <li><b>Photo editing:</b> colour correction, levels, curves and retouching</li>
+        <li><b>Creative design:</b> background removal, compositing, text effects and posters</li>
+        <li><b>Output:</b> editable PSD files, final JPG and PNG exports</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <div class="mhead"><div class="num bg-coral" style="color:#fff">02</div><div><span class="kicker">Vector design &amp; branding</span><h3>Adobe Illustrator</h3></div></div>
+      <ul class="ticks">
+        <li><b>Artboards</b>, selection tools, guides and object arrangement</li>
+        <li><b>Shape and drawing:</b> Pen, Pencil and Shape Builder tools</li>
+        <li><b>Vector editing:</b> anchor points, paths, Pathfinder and alignment</li>
+        <li><b>Typography and colour:</b> font pairing, swatches and gradients</li>
+        <li><b>Branding:</b> logos, icons, illustrations and business cards</li>
+      </ul>
+    </div>
+    <div class="card sky">
+      <div class="mhead"><div class="num bg-ink" style="color:var(--gold)">03</div><div><span class="kicker">Layout &amp; publication design</span><h3>Adobe InDesign</h3></div></div>
+      <ul class="ticks">
+        <li><b>Document setup:</b> pages, margins, columns, guides and grids</li>
+        <li><b>Text handling:</b> threading frames, paragraph and character styles</li>
+        <li><b>Layout design:</b> hierarchy, spacing and master/parent pages</li>
+        <li><b>Projects:</b> flyers, brochures, newsletters, catalogues and menus</li>
+        <li><b>Print prep:</b> preflight, bleed, packaging and print-ready PDFs</li>
+      </ul>
+    </div>
+    <div class="card ink">
+      <div class="mhead"><div class="num bg-gold">04</div><div><span class="kicker" style="color:var(--gold)">Supporting tools</span><h3>File Knowledge &amp; Print</h3></div></div>
+      <ul class="ticks">
+        <li><b>RGB</b> for screen and <b>CMYK</b> for print workflows</li>
+        <li>Resolution, dimensions, aspect ratios, bleed and safe margins</li>
+        <li>JPG, PNG, PDF, PSD, AI, INDD and SVG, and when to use each</li>
+        <li>Organised folders and clear file names for revisions</li>
+        <li>Optional AI-assisted tools for brainstorming and workflow</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-head" style="margin-top:26px"><h2 class="display" style="font-size:24px">Design assignments</h2><span class="pill">Brief → draft → feedback → final</span></div>
+  <div class="asg">
+    <span><i>1</i>Social media post</span><span><i>2</i>Instagram story</span><span><i>3</i>Poster / advertisement</span><span><i>4</i>Logo design</span>
+    <span><i>5</i>Business card</span><span><i>6</i>Flyer or brochure</span><span><i>7</i>Catalogue / menu</span><span style="background:var(--gold)"><i style="color:var(--ink)">8</i>Design portfolio</span>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · Creative Marketing Pro · 6-Month Program</span><span class="num">3 / 6</span></div>
+</section>
+
+<!-- ================= PAGE 4 — PHASE 2 (05–08) ================= -->
+<section class="page">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Creative Marketing Pro</div>
+  </header>
+
+  <div class="phase-head"><h2 class="display">Phase 2 <span style="color:var(--royal)">Marketing</span></h2><span class="pill" style="background:var(--sky)">Months 3–6</span></div>
+  <p class="phase-lede">From funnels and websites to Meta ads, Google Ads, e-commerce, AI tools and automation. Learn it the practical way, using the creatives you designed.</p>
+
+  <div class="grid mods">
+    <div class="card coral">
+      <div class="mhead"><div class="num bg-white">05</div><div><span class="kicker">Start with the foundation</span><h3>Funnels &amp; Marketing Basics</h3></div></div>
+      <ul class="ticks">
+        <li>The funnel: awareness, consideration, conversion, retention</li>
+        <li>How digital marketing works: organic, paid and owned channels</li>
+        <li>Target audience and buyer personas</li>
+        <li>Branding and positioning</li>
+        <li>Goals, KPIs, budgets and analytics basics with GA4</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="mhead"><div class="num bg-royal" style="color:#fff">06</div><div><span class="kicker" style="color:var(--royal)">The classic way and the AI way</span><h3>Website Building</h3></div></div>
+      <ul class="ticks">
+        <li><b>WordPress:</b> domain, hosting, themes, page builders and plugins</li>
+        <li><b>Antigravity:</b> build sites by directing an AI agent</li>
+        <li><b>Claude AI:</b> page structure, code, website copy and SEO content</li>
+        <li><b>Lovable AI:</b> describe it, get a working site, then publish</li>
+        <li>Speed, security and SEO basics</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <span class="sticker">New update</span>
+      <div class="mhead"><div class="num bg-white">07</div><div><span class="kicker">Be found on Google and in AI</span><h3>SEO, GEO &amp; AEO</h3></div></div>
+      <ul class="ticks">
+        <li><b>SEO:</b> keywords, on-page, technical, links and local SEO</li>
+        <li><b>GEO:</b> appear in ChatGPT, Gemini and Perplexity answers</li>
+        <li><b>AEO:</b> featured snippets, AI Overviews and voice search</li>
+        <li>FAQ and schema markup, content that AI can quote</li>
+        <li>SEO tools such as Semrush</li>
+      </ul>
+    </div>
+    <div class="card sky">
+      <div class="mhead"><div class="num bg-white">08</div><div><span class="kicker">Audience into enquiries</span><h3>Social Media &amp; Content</h3></div></div>
+      <ul class="ticks">
+        <li>Platform strategy: Instagram, Facebook, YouTube, LinkedIn</li>
+        <li>Content calendars, reels and short-form video</li>
+        <li>Community, engagement, analytics and reporting</li>
+        <li>Content strategy mapped to the funnel and copy that converts</li>
+        <li>Blogs, storytelling and AI-assisted content workflow</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-head" style="margin-top:28px"><h2 class="display" style="font-size:24px">Tools you will use</h2></div>
+  <div class="chips tools-row">
+    <span>WordPress</span><span>Antigravity</span><span>Claude AI</span><span>Lovable AI</span><span>GA4</span><span>Semrush</span>
+    <span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Instagram</span><span>YouTube</span><span>LinkedIn</span><span>Facebook</span>
+  </div>
+
+  <div class="note" style="margin-top:24px"><b>Design meets marketing:</b> your Phase 1 posts, banners and brochures become real content and campaign creatives here.</div>
+
+  <div class="foot"><span>FYND Creative Academy · Creative Marketing Pro · 6-Month Program</span><span class="num">4 / 6</span></div>
+</section>
+
+<!-- ================= PAGE 5 — PHASE 2 (09–12) ================= -->
+<section class="page">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Creative Marketing Pro</div>
+  </header>
+
+  <div class="phase-head"><h2 class="display">Ads, stores <span style="color:var(--coral)">&amp; AI</span></h2><span class="pill" style="background:var(--sky)">Phase 2 · continued</span></div>
+  <p class="phase-lede">Run profitable campaigns, set up an online store and finish with the tools that let one marketer do the work of a team.</p>
+
+  <div class="grid mods">
+    <div class="card ink">
+      <div class="mhead"><div class="num bg-gold">09</div><div><span class="kicker" style="color:var(--gold)">Where customers spend their time</span><h3>Paid Social Ads</h3></div></div>
+      <ul class="ticks">
+        <li><b>Meta Ads:</b> Business Manager, Pixel and Conversions API</li>
+        <li>Campaign structure, custom and lookalike audiences</li>
+        <li>Creatives, budgets, bidding, lead and WhatsApp campaigns</li>
+        <li><b>Claude and Manus AI</b> for ad copy, research and reports</li>
+        <li><b>Snapchat, LinkedIn, Telegram and ShareChat</b> ads</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="mhead"><div class="num bg-olive" style="color:#fff">10</div><div><span class="kicker" style="color:var(--olive)">Every campaign type</span><h3>Google Ads</h3></div></div>
+      <ul class="ticks">
+        <li>Account structure, Keyword Planner and match types</li>
+        <li>Search, Display, YouTube and Shopping ads</li>
+        <li>Performance Max and Demand Gen</li>
+        <li>Conversion tracking with GA4 and Tag Manager</li>
+        <li>Smart bidding, Quality Score, remarketing and Looker Studio</li>
+      </ul>
+    </div>
+    <div class="card olive">
+      <div class="mhead"><div class="num bg-white">11</div><div><span class="kicker">Store to repeat customer</span><h3>E-commerce</h3></div></div>
+      <ul class="ticks">
+        <li>Store setup on Shopify and WooCommerce</li>
+        <li>Product research, listings, payments and shipping</li>
+        <li>Marketplaces: Amazon, Flipkart, Meesho</li>
+        <li>Catalogue ads with Meta and Google Merchant Center</li>
+        <li>Conversion optimisation, email and WhatsApp retention</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <div class="mhead"><div class="num bg-ink" style="color:var(--gold)">12</div><div><span class="kicker">Work faster, work smarter</span><h3>AI Tools &amp; Automation</h3></div></div>
+      <ul class="ticks">
+        <li>Content and copy: Claude, ChatGPT, Gemini</li>
+        <li>Design: Canva AI and AI image and video tools</li>
+        <li>Research: Perplexity and Manus</li>
+        <li>Workflows with n8n, Zapier and Make</li>
+        <li>Lead capture to CRM, auto-reports and AI agents</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-head" style="margin-top:26px"><h2 class="display" style="font-size:24px">Final portfolio project</h2><span class="pill">Month 6</span></div>
+  <div class="capstone">
+    <div class="bg-gold"><b class="display">1</b><p>Build a brand identity and logo</p></div>
+    <div class="bg-sky"><b class="display">2</b><p>Design its posts, ads and brochure</p></div>
+    <div class="bg-coral"><b class="display">3</b><p>Launch its website and campaigns</p></div>
+    <div class="bg-white"><b class="display">4</b><p>Present the results in your portfolio</p></div>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · Creative Marketing Pro · 6-Month Program</span><span class="num">5 / 6</span></div>
+</section>
+
+<!-- ================= PAGE 6 — OUTCOMES + JOIN ================= -->
+<section class="page ip6">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="top">
+    <div class="lockup"><img src="../assets/logo/fynd-mark-colour.png" alt="FYND"><span>Creative<br>Academy</span></div>
+    <div class="tag">Creative Marketing Pro</div>
+  </header>
+
+  <div class="phase-head" style="margin-top:26px"><h2 class="display">What you walk<br>away with</h2></div>
+  <div class="grid outcomes" style="margin-top:14px">
+    <div class="card"><h4><span>01</span>Design fundamentals</h4><p>Colour, typography, alignment, spacing and visual hierarchy for clear layouts.</p></div>
+    <div class="card gold"><h4><span style="color:var(--ink)">02</span>Software confidence</h4><p>Photoshop, Illustrator and InDesign for everyday design tasks.</p></div>
+    <div class="card sky"><h4><span style="color:var(--ink)">03</span>Branding &amp; print</h4><p>Logos, brand materials and print-ready PDFs with the right settings.</p></div>
+    <div class="card"><h4><span>04</span>Websites &amp; search</h4><p>Business websites, SEO, GEO and AEO to be found on Google and in AI.</p></div>
+    <div class="card coral"><h4><span style="color:var(--gold)">05</span>Paid campaigns</h4><p>Meta, Google and other ad platforms, from setup to reporting.</p></div>
+    <div class="card royal"><h4><span style="color:var(--gold)">06</span>AI &amp; automation</h4><p>AI tools and workflows that let one marketer do the work of a team.</p></div>
+  </div>
+
+  <div class="join" style="margin-top:30px">
+    <img class="mark" src="../assets/logo/fynd-mark-colour.png" alt="FYND">
+    <span class="pill" style="color:var(--ink)"><span class="dot" style="background:var(--gold)"></span>Admissions open</span>
+    <h2 class="display" style="margin-top:14px">Design it.<br>Market it.</h2>
+    <p>6 months. 12 modules. Graphic design + digital marketing, practical from day one.</p>
+    <div class="contact" style="grid-template-columns:1.15fr 1fr 1fr">
+      <div><span class="kicker">Phone / WhatsApp</span><b>+91 75109 00094</b></div>
+      <div><span class="kicker">Website</span><b>fyndacademy.com</b></div>
+      <div><span class="kicker">Next batch</span><b>[BATCH DATE]</b></div>
+      <div style="grid-column:1/-1"><span class="kicker">Address</span><b style="font-size:13.5px;line-height:1.4">1st Floor, Dharani Tower, Near Moosakutty Bus Stand, Pattambi Road,<br>Perinthalmanna, Malappuram, Keralam 679322</b></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>FYND Creative Academy · Creative Marketing Pro · 6-Month Program</span><span class="num">6 / 6</span></div>
+</section>
+
+</body>
+</html>

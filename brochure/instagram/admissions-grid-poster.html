@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FYND Creative Academy – Admissions open grid poster (3 × 1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--paper:#FEF7EE;--gold:#F4BC41;--coral:#DE5235;--royal:#3153BE;--sky:#7FC7E4;--olive:#7F982D}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#999}
+.d{font-family:"Archivo","Arial Black",sans-serif;font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.88}
+#canvas{
+  width:3240px;height:1440px;position:relative;overflow:hidden;color:var(--ink);font-family:"Poppins",Arial,sans-serif;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(23,23,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(23,23,23,.07) 2px,transparent 2px);
+  background-size:90px 90px;background-position:-1px -1px;
+}
+.abs{position:absolute}
+.o{border:8px solid var(--ink)}
+
+/* ---------- TILE 1 ---------- */
+.adm{left:80px;top:96px;display:inline-flex;align-items:center;gap:18px;border:7px solid var(--ink);border-radius:999px;background:#fff;
+  box-shadow:10px 10px 0 0 var(--ink);padding:22px 40px;font:700 52px/1 "Poppins",sans-serif;transform:rotate(-3deg)}
+.adm i{width:28px;height:28px;border-radius:50%;background:var(--coral);border:6px solid var(--ink)}
+.open{left:56px;top:330px;font-size:250px;letter-spacing:-.05em;display:flex}
+.open span{-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:16px 16px 0 var(--ink)}
+.open span:nth-child(1){color:var(--coral);transform:rotate(-6deg) translateY(10px)}
+.open span:nth-child(2){color:var(--royal);transform:rotate(4deg) translateY(-14px)}
+.open span:nth-child(3){color:var(--gold);transform:rotate(-3deg) translateY(16px)}
+.open span:nth-child(4){color:var(--olive);transform:rotate(6deg) translateY(-6px)}
+.q1{left:-200px;top:880px;width:640px;height:640px;border-radius:50%;background:var(--royal)}
+.pill1{left:420px;top:990px;width:470px;height:150px;border-radius:999px;background:var(--olive);transform:rotate(-14deg)}
+
+/* ---------- seam shapes ---------- */
+.sun{left:760px;top:150px;width:620px;height:620px;border-radius:50%;background:var(--gold)}
+.disc2{left:1880px;top:760px;width:560px;height:560px;border-radius:50%;background:var(--sky)}
+
+/* ---------- TILE 2 ---------- */
+.card{left:1270px;top:290px;width:700px;height:700px;border-radius:110px;background:#fff;box-shadow:26px 26px 0 0 var(--ink);
+  transform:rotate(-4deg);display:grid;place-items:center}
+.card img{width:500px}
+.sel{left:1220px;top:240px;width:800px;height:800px;border:5px dashed var(--royal);transform:rotate(-4deg)}
+.h{position:absolute;width:32px;height:32px;background:#fff;border:5px solid var(--royal)}
+.cursor{left:1990px;top:955px;width:84px;image-rendering:pixelated;z-index:5}
+.name{left:1080px;width:1080px;top:1140px;text-align:center;font-size:92px}
+
+/* ---------- TILE 3 ---------- */
+.arch{left:2300px;top:610px;width:640px;height:900px;border-radius:320px 320px 0 0;background:var(--coral)}
+.arch-in{left:2440px;top:750px;width:360px;height:760px;border-radius:180px 180px 0 0;background:var(--paper)}
+.star{left:2620px;top:120px;width:520px;height:520px;transform:rotate(8deg)}
+.star-t{left:2620px;top:120px;width:520px;height:520px;display:grid;place-items:center;text-align:center;font-size:96px;transform:rotate(8deg)}
+.squig{left:2210px;top:150px}
+.phone{left:2240px;top:1196px;width:920px;display:flex;align-items:center;justify-content:center;gap:18px;background:var(--ink);color:#fff;border-radius:999px;
+  border:7px solid var(--ink);box-shadow:12px 12px 0 0 var(--gold);padding:30px 0;font:700 58px/1 "Poppins",sans-serif}
+.phone span{color:var(--gold)}
+.dots{display:grid;grid-template-columns:repeat(4,26px);gap:22px}
+.dots i{width:26px;height:26px;border-radius:50%;background:var(--ink)}
+</style>
+</head>
+<body>
+<div id="canvas">
+  <!-- shapes behind -->
+  <div class="abs o sun"></div>
+  <div class="abs o disc2"></div>
+  <div class="abs o q1"></div>
+  <div class="abs o pill1"></div>
+  <div class="abs o arch"></div>
+  <div class="abs o arch-in"></div>
+  <div class="abs dots" style="left:2830px;top:760px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- pen-tool curve across all three -->
+  <svg class="abs" style="left:0;top:0" width="3240" height="1440" viewBox="0 0 3240 1440">
+    <path d="M60 820 C 500 640, 760 1260, 1280 1110 S 1900 760, 2260 1010 S 2900 640, 3200 560" fill="none" stroke="#171717" stroke-width="10"/>
+    <path d="M1280 1110 L 1120 1180" stroke="#171717" stroke-width="5" stroke-dasharray="16 12"/>
+    <path d="M1280 1110 L 1480 1050" stroke="#171717" stroke-width="5" stroke-dasharray="16 12"/>
+    <circle cx="1120" cy="1180" r="20" fill="#7FC7E4" stroke="#171717" stroke-width="7"/>
+    <circle cx="1480" cy="1050" r="20" fill="#DE5235" stroke="#171717" stroke-width="7"/>
+    <rect x="1262" y="1092" width="36" height="36" fill="#fff" stroke="#171717" stroke-width="7"/>
+    <rect x="42" y="802" width="36" height="36" fill="#F4BC41" stroke="#171717" stroke-width="7"/>
+    <rect x="2242" y="992" width="36" height="36" fill="#F4BC41" stroke="#171717" stroke-width="7"/>
+  </svg>
+
+  <!-- TILE 1 -->
+  <div class="abs adm"><i></i>Admissions</div>
+  <div class="abs d open"><span>O</span><span>P</span><span>E</span><span>N</span></div>
+
+  <!-- TILE 2 -->
+  <div class="abs sel"><i class="h" style="left:-19px;top:-19px"></i><i class="h" style="right:-19px;top:-19px"></i><i class="h" style="left:-19px;bottom:-19px"></i><i class="h" style="right:-19px;bottom:-19px"></i><i class="h" style="left:384px;top:-19px"></i><i class="h" style="left:384px;bottom:-19px"></i></div>
+  <div class="abs o card"><img src="../../assets/logo/fynd-mark-colour.png" alt="FYND"></div>
+  <img class="abs cursor" src="../../assets/cursor/pixel-arrow.svg" alt="">
+  <div class="abs d name">Creative Academy</div>
+
+  <!-- TILE 3 -->
+  <svg class="abs squig" width="380" height="120" viewBox="0 0 380 120">
+    <path d="M10 70 q 30 -60 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#3153BE" stroke-width="22" stroke-linecap="round"/>
+  </svg>
+  <svg class="abs star" viewBox="0 0 100 100">
+    <polygon points="50,2 59,22 80,12 76,35 98,40 80,55 92,74 70,74 66,97 50,82 34,97 30,74 8,74 20,55 2,40 24,35 20,12 41,22"
+      fill="#F4BC41" stroke="#171717" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+  <div class="abs d star-t">Join<br>now</div>
+</div>
+</body>
+</html>
