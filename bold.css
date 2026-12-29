@@ -716,3 +716,48 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 @media (prefers-reduced-motion:reduce){.stk{animation:none}}
 /* older hero rules make every child position:relative; the sticker layer must overlay */
 .bold-hero>.stickers{position:absolute!important;inset:0!important;width:auto;height:auto;margin:0;max-width:none}
+
+/* ---------- help chat ---------- */
+.chat-toggle{position:fixed;left:18px;bottom:22px;z-index:60;font:700 15px/1 "Poppins",var(--font-body);padding:15px 20px;border:2px solid var(--b-ink);border-radius:999px;background:#3A53B8;color:#fff;box-shadow:4px 4px 0 0 var(--b-ink);cursor:pointer}
+.chat-panel{position:fixed;left:18px;bottom:84px;z-index:61;display:flex;flex-direction:column;width:min(360px,calc(100vw - 36px));height:min(500px,calc(100dvh - 200px));background:#fff;color:var(--b-ink);border:2px solid var(--b-ink);border-radius:22px;box-shadow:6px 6px 0 0 var(--b-ink);overflow:hidden}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--b-ink);color:#fff;font-family:"Poppins",var(--font-body)}
+.chat-close{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:0 4px}
+.chat-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{margin:0;padding:10px 14px;border-radius:16px;max-width:86%;font:500 14px/1.5 "Poppins",var(--font-body);white-space:pre-line;overflow-wrap:anywhere}
+.chat-msg--bot{align-self:flex-start;background:#F4EFE6;color:var(--b-ink)!important}
+.chat-msg--me{align-self:flex-end;background:#3A53B8;color:#fff!important}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chat-chip{font:600 12.5px/1.2 "Poppins",var(--font-body);padding:8px 12px;border:1.5px solid var(--b-ink);border-radius:999px;background:#fff;color:var(--b-ink)!important;cursor:pointer;text-decoration:none}
+.chat-chip--link{background:var(--b-gold)}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:2px solid var(--b-ink)}
+.chat-form input{flex:1;min-width:0;font:500 16px "Poppins",var(--font-body);padding:9px 12px;border:1.5px solid var(--b-ink);border-radius:999px;background:#fff;color:var(--b-ink)}
+.chat-form button{font:700 13px "Poppins",var(--font-body);padding:0 16px;border:2px solid var(--b-ink);border-radius:999px;background:var(--b-gold);color:var(--b-ink);cursor:pointer}
+@media (max-width:760px){.chat-toggle{bottom:92px;left:14px}.chat-panel{left:14px;bottom:150px;width:calc(100vw - 28px);height:min(480px,calc(100dvh - 240px))}}
+.chat-toggle,.chat-name{display:flex;align-items:center;gap:9px}
+.chat-toggle{padding:8px 18px 8px 9px}
+.chat-avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--b-gold);object-fit:cover;font-size:20px;line-height:1}
+.chat-avatar{width:40px;height:40px;background:#fff;font-size:0}
+.chat-hero{display:block;width:118px;height:auto;flex:none;align-self:center}
+@media (max-width:760px){.chat-hero{width:88px}}
+
+/* FYNDY mascot */
+.fy{display:block;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.18));animation:fy-bob 4s ease-in-out infinite}
+@keyframes fy-bob{50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.fy{animation:none}}
+.bold-hero>.fy--hero{position:absolute!important;right:0;bottom:24px;width:clamp(130px,17vw,240px);margin:0;z-index:1}
+#about .fy--about{width:clamp(140px,16vw,210px);margin:24px 0 0}
+.why-section>.fy--why,.courses-section>.fy--courses,#who-can-join>.fy--join{width:130px;margin:0 auto 12px}
+.why-section>.fy--why{margin-top:28px}
+#who-can-join>.fy--join{margin-top:28px;width:110px}
+.contact-aside>.fy--contact{width:130px;margin:0 0 16px}
+.site-footer>.fy--footer{width:90px;margin:0 auto 16px;animation:none}
+@media (max-width:1100px){.bold-hero>.fy--hero{position:static!important;width:150px;margin:28px auto 0}}
+@media (min-width:1001px){.bold-hero .stickers .stk4{right:23%!important;left:auto!important;top:auto!important;bottom:7%!important}}
+@media (max-width:760px){#about .fy--about{margin:16px auto 0}}
+@media (max-width:1100px){.hero.bold-hero{flex-direction:column!important}.bold-hero>.fy--hero{flex:none;align-self:center}}
+@media (max-width:760px){.bold-hero>.fy--hero{width:118px;margin-top:8px}}
+
+.fy--hero,.fy--contact{transform-origin:50% 95%;animation:fy-bob 4s ease-in-out infinite,fy-sway 2.4s ease-in-out infinite}
+@keyframes fy-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+@media (prefers-reduced-motion:reduce){.fy--hero,.fy--contact{animation:none}}
