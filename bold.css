@@ -761,3 +761,38 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 .fy--hero,.fy--contact{transform-origin:50% 95%;animation:fy-bob 4s ease-in-out infinite,fy-sway 2.4s ease-in-out infinite}
 @keyframes fy-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
 @media (prefers-reduced-motion:reduce){.fy--hero,.fy--contact{animation:none}}
+
+/* Live FYNDY: stacked body and head layers that follow the pointer. */
+.fy--live{aspect-ratio:910/1170}
+.fy-rig{position:relative;width:100%;aspect-ratio:910/1170}
+.fy-body,.fy-head,.fy-rig img,.fy-rig svg{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;max-width:none}
+.fy-head{transform-origin:50% 56%;transition:transform .18s ease-out}
+.fy-rig svg{overflow:visible}
+.fy-rig svg g{transition:transform .15s ease-out}
+div.fy--hero,div.fy--contact{animation:fy-bob 4s ease-in-out infinite}
+.bold-hero>.fy--hero{width:clamp(170px,21vw,300px)}
+@media (max-width:1100px){.bold-hero>.fy--hero{width:190px}}
+@media (max-width:760px){.bold-hero>.fy--hero{width:150px}}
+.chat-toggle .fy-mini{width:40px;height:40px;flex:none;overflow:hidden;position:relative;border-radius:50%;background:#fff;animation:none;filter:none;aspect-ratio:auto;margin:0}
+.fy-mini>.fy-rig{position:absolute;width:118%;left:-9%;top:-2%}
+@media (prefers-reduced-motion:reduce){div.fy--hero,div.fy--contact{animation:none}}
+
+/* Walking FYNDY on the first screen. It never blocks clicks: grabbing is handled in fyndy-walk.js. */
+.fy.fy--walker{position:absolute;left:0;top:0;width:210px;margin:0;z-index:40;animation:none;will-change:transform}
+.fy--walker .fy-rig{transform-origin:50% 40%}
+.fy-leg--left{clip-path:inset(82% 50% 0 0)}
+.fy-leg--right{clip-path:inset(82% 0 0 50%)}
+.fy-rig img.fy-torso:not(:only-child){clip-path:inset(0 0 15.5% 0)}
+.fy--walker.is-walking .fy-rig{animation:fy-waddle .7s ease-in-out infinite}
+.fy--walker.is-walking .fy-leg{animation:fy-step .7s ease-in-out infinite}
+.fy--walker.is-walking .fy-leg--right{animation-delay:-.35s}
+.fy--walker.is-loose .fy-leg{animation:fy-step .28s ease-in-out infinite}
+.fy--walker.is-loose .fy-leg--right{animation-delay:-.14s}
+@keyframes fy-waddle{0%,100%{translate:0 0;transform:rotate(-4deg)}25%,75%{translate:0 -3%}50%{translate:0 0;transform:rotate(4deg)}}
+@keyframes fy-step{0%,50%,100%{translate:0 0}25%{translate:0 -4.5%}}
+.fy-lane{display:none}
+.fy-can-grab,.fy-can-grab body{cursor:grab}
+.fy-grabbing,.fy-grabbing *{cursor:grabbing!important;user-select:none!important}
+@media (max-width:1100px){.fy-lane{display:block;flex:none;align-self:stretch;height:272px}}
+@media (max-width:760px){.fy.fy--walker{width:155px}.fy-lane{height:202px}}
+@media print{.fy--walker{display:none}}
