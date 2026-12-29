@@ -1,7 +1,7 @@
 /* Footer giant word: cycles FYND -> courses, letters sliding up one by one. */
 (() => {
-  const WORDS = ["FYND", "CREATIVE", "ACADEMY", "DIGITAL", "MARKETING", "GRAPHIC", "DESIGNING",
-    "VIDEO", "EDITING", "INFLUENCERS","MARKETING", "PERFORMANCE", "MARKETING"];
+  const WORDS = ["FYND", "CREATIVE", "ACADEMY", "CREATIVE", "MARKETING", "PRO", "DIGITAL", "MARKETING",
+    "GRAPHIC", "DESIGN", "INFLUENCER", "PERSONAL", "BRANDING"];
   const LOGO = ["#ED1C24", "#FFF200", "#00C853", "#4A55E0"];           // F Y N D
   // each new word takes the next FYND logo colour: red, yellow, green, blue
   // (blue is a brighter tint of the logo blue so it stays readable on the black footer)

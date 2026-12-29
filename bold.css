@@ -183,6 +183,9 @@ html,body{overflow-x:clip}
 .audience-section h2 span,.seo-cta h2 span,.mini-cta h2 span{color:var(--b-gold)!important;background:none!important}
 .audience-list>div{background:#232323!important;border-color:#fff!important;box-shadow:4px 4px 0 0 var(--b-gold)!important;color:#fff}
 .audience-list>div>span{color:var(--b-gold)!important}
+/* text and arrows were picking up the bright green from an older layer's --sky */
+.audience-list p{color:#fff!important}
+.audience-list b{color:var(--b-gold)!important}
 .values-section .value-grid article{color:var(--b-ink)}
 .values-section .value-grid article *{color:var(--b-ink)}
 .seo-cta .button{border-color:#fff!important;box-shadow:4px 4px 0 0 #fff!important}
@@ -623,3 +626,41 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 
 /* Keep everything moving under the cursor (no pause on hover) */
 .circles:hover .c-ring,.circles:hover .orb-item,.ticker:hover .ticker-track{animation-play-state:running!important}
+
+/* Contact page: direct call / WhatsApp buttons */
+.contact-direct{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* ---------- Courses page: brochure courses ---------- */
+.course-group[hidden]{display:none!important}
+.course-group-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px;margin:0 0 22px}
+.course-group-head h2{font:900 italic clamp(26px,3.2vw,40px)/1 "Archivo",var(--font-display)!important;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.course-group-head p{font:500 15px/1.55 "Poppins",var(--font-body);max-width:440px;margin:0;color:#444}
+.course-grid.course-grid--featured{grid-template-columns:repeat(2,1fr);gap:24px}
+.course-card h3{font:700 clamp(24px,2.4vw,32px)/1.1 "Poppins",var(--font-body)!important;letter-spacing:-.02em!important;margin:16px 0 10px}
+.course-card--featured p{max-width:none}
+.course-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+.course-meta .course-index{margin-right:auto}
+.course-badge,.course-new{font:700 12px/1 "Poppins",var(--font-body)!important;padding:7px 12px;border-radius:999px;border:2px solid var(--b-ink)}
+/* extra specificity beats the older "all text white" rule on the blue and red cards */
+.course-list .course-card--featured .course-meta .course-badge{background:#fff;color:var(--b-ink)!important}
+.course-list .course-card--featured .course-meta .course-new{background:var(--b-gold);color:var(--b-ink)!important;transform:rotate(-6deg);box-shadow:2px 2px 0 0 var(--b-ink)}
+.course-modules{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0}
+.course-modules li{font:600 13px/1 "Poppins",var(--font-body);padding:8px 12px;border-radius:999px;border:1.5px solid currentColor;background:rgba(255,255,255,.16)}
+.course-card .course-facts{font:600 13px/1.5 "Poppins",var(--font-body);margin:16px 0 0;padding-top:14px;border-top:1.5px dashed currentColor;width:100%;opacity:.9}
+.course-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto;padding-top:20px}
+.course-actions .card-link{margin-top:0!important}
+.card-link--pdf{font:600 14px/1 "Poppins",var(--font-body)!important;color:inherit!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.card-link--pdf:hover{text-decoration-thickness:3px}
+.small-note a{color:inherit;font-weight:700}
+@media (max-width:760px){.course-grid.course-grid--featured{grid-template-columns:1fr}}
+
+/* ---------- Home page: the four courses ---------- */
+.module-grid.module-grid--courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.module-grid--courses .module-card p{max-width:none}
+.module-card .module-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px!important}
+.module-links a{font:700 14px/1.2 "Poppins",var(--font-body);color:inherit!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.module-links a:hover{text-decoration-thickness:3px}
+@media (max-width:760px){.module-grid.module-grid--courses{grid-template-columns:1fr}}
+
+/* Keep short section headings centred (styles.css aligns these to the end) */
+.why-section .section-heading,.seo-modules .section-heading{align-items:center}

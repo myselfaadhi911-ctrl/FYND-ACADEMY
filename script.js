@@ -66,6 +66,7 @@
 
   const filterButtons = document.querySelectorAll("[data-filter]");
   const courseCards = document.querySelectorAll("#course-list [data-category]");
+  const courseGroups = document.querySelectorAll("#course-list [data-group]");
   const filterEmpty = document.querySelector("#filter-empty");
 
   filterButtons.forEach((button) => {
@@ -78,9 +79,13 @@
         item.setAttribute("aria-pressed", String(selected));
       });
       courseCards.forEach((card) => {
-        const visible = filter === "all" || card.getAttribute("data-category") === filter;
+        // a course can sit in more than one category, e.g. data-category="digital creative"
+        const visible = filter === "all" || card.getAttribute("data-category").split(" ").includes(filter);
         card.hidden = !visible;
         if (visible) visibleCount += 1;
+      });
+      courseGroups.forEach((group) => {
+        group.hidden = !group.querySelector("[data-category]:not([hidden])");
       });
       if (filterEmpty) filterEmpty.hidden = visibleCount !== 0;
     });
