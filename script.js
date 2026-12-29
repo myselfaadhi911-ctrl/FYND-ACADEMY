@@ -53,12 +53,30 @@
     if (event.target === dialog) dialog.close();
   });
 
-  document.querySelectorAll("[data-demo-form]").forEach((form) => {
+  // Enquiry forms have no server: they open WhatsApp with the details filled in,
+  // and the visitor presses Send there.
+  const WHATSAPP_NUMBER = "917510900094";
+  const FIELD_LABELS = { name: "Name", phone: "Phone", email: "Email", course: "Course", topic: "Topic", message: "Message" };
+
+  document.querySelectorAll("[data-whatsapp-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const lines = ["New enquiry from fyndacademy.com"];
+      new FormData(form).forEach((value, key) => {
+        const text = String(value).trim();
+        if (text) lines.push(`${FIELD_LABELS[key] || key}: ${text}`);
+      });
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener");
+
       const notice = form.querySelector(".form-notice");
       if (notice) {
-        notice.textContent = "Thanks for your interest. This demo form is not connected yet, so your details have not been sent or saved. Please contact the academy directly to complete your enquiry.";
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "open it here";
+        notice.replaceChildren("Press Send in WhatsApp to reach us. If WhatsApp did not open, ", link, ".");
         notice.classList.add("form-notice--active");
       }
     });
