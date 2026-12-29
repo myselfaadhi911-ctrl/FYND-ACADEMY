@@ -4,10 +4,8 @@ A responsive, lightweight five-page static website for FYND Academy.
 
 ## Pages
 - `index.html` — Home and Enroll Now dialog
-- `about.html` — About the academy and its learning philosophy
-- `courses.html` — Learning paths with category filters
-- `blogs.html` — Journal cards with live search
-- `contact.html` — Enquiry form
+- The site is a single page (`index.html`): About, Courses, Who can join and Contact are sections on it
+- `vercel.json` — redirects the old page addresses to those sections
 
 ## Tech
 - Semantic HTML, CSS and vanilla JavaScript

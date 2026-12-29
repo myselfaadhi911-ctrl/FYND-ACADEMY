@@ -693,7 +693,7 @@
   const root = document.documentElement;
   const openEnroll = () => {
     const d = document.querySelector(".enroll-dialog");
-    if (!d) { location.href = "contact.html"; return; }
+    if (!d) { location.hash = "contact"; return; }
     if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
   };
 
@@ -735,7 +735,7 @@
       '<div class="fc-copy"><p class="eyebrow eyebrow--light">Ready when you are</p>' +
       "<h2>Let’s FYND your <span>next move.</span></h2></div>" +
       '<div class="fc-actions"><button class="button button--white" type="button">Enquire now <span aria-hidden="true">↗</span></button>' +
-      '<a class="fc-link" href="contact.html">or send us a message ↗</a></div>';
+      '<a class="fc-link" href="#contact">or send us a message ↗</a></div>';
     cta.querySelector("button").addEventListener("click", openEnroll);
     footer.prepend(cta);
 

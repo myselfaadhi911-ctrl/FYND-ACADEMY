@@ -664,3 +664,55 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 
 /* Keep short section headings centred (styles.css aligns these to the end) */
 .why-section .section-heading,.seo-modules .section-heading{align-items:center}
+
+/* ---------- single page ---------- */
+.purpose-section .why-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.purpose-section h2{font:700 clamp(24px,2.6vw,34px)/1.15 "Poppins",var(--font-body);margin:14px 0 8px}
+@media (max-width:760px){.purpose-section .why-grid--two{grid-template-columns:1fr}}
+/* contact panel is dark: keep its heading and text readable */
+#contact .contact-aside h2 .text-gradient{background:none;-webkit-text-fill-color:var(--b-gold);color:var(--b-gold)!important}
+#contact .contact-aside>p{color:#fff!important}
+
+/* ---------- single page: playful layer ---------- */
+.bold-hero{position:relative}
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:2}
+.stk{position:absolute;font:700 15px/1 "Poppins",var(--font-body);padding:12px 18px;border:2px solid var(--b-ink);border-radius:999px;box-shadow:4px 4px 0 0 var(--b-ink);white-space:nowrap;rotate:var(--r);animation:stk-float 5s ease-in-out infinite;animation-delay:var(--d)}
+.stk1{left:2%;top:14%;--r:-10deg;--d:0s;background:#3A53B8;color:#fff}
+.stk2{right:2%;top:11%;--r:8deg;--d:-1s;background:#CF5C40;color:#fff}
+.stk3{left:6%;top:66%;--r:7deg;--d:-2s;background:#fff;color:var(--b-ink)}
+.stk4{right:6%;top:63%;--r:-8deg;--d:-3s;background:var(--b-gold);color:var(--b-ink)}
+.stk5{left:3%;top:40%;--r:-6deg;--d:-1.5s;background:#8FC7E0;color:var(--b-ink)}
+.stk6{right:3%;top:38%;--r:12deg;--d:-2.5s;background:#8A9A3B;color:#fff}
+@keyframes stk-float{50%{translate:0 -14px}}
+@media (max-width:1000px){.stickers{display:none}}
+
+.purpose-section .why-card{color:#fff;rotate:-1.5deg;transition:rotate .25s,translate .25s}
+.purpose-section .why-card:nth-child(1){background:#3A53B8!important}
+.purpose-section .why-card:nth-child(2){background:#CF5C40!important;rotate:1.5deg}
+.purpose-section .why-card h2,.purpose-section .why-card p{color:#fff!important}
+.purpose-section .why-card p{font-size:18px}
+
+.why-section .why-card{transition:rotate .25s,translate .25s}
+.why-section .why-card:nth-child(1){background:var(--b-gold)!important;rotate:-2deg}
+.why-section .why-card:nth-child(2){background:#8FC7E0!important;rotate:1.5deg}
+.why-section .why-card:nth-child(3){background:#F2C4B8!important;rotate:-1deg}
+.why-section .why-card:nth-child(4){background:#D5DD9C!important;rotate:2deg}
+.why-section .why-card h3,.why-section .why-card p,.why-section .why-number{color:var(--b-ink)!important}
+.why-section .why-card:hover,.purpose-section .why-card:hover{rotate:0deg;translate:0 -8px}
+
+#who-can-join .audience-layout{grid-template-columns:1fr;gap:32px;text-align:center}
+#who-can-join .audience-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border:0;text-align:left}
+#who-can-join .audience-list>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px;min-height:190px;padding:22px!important;border:2px solid var(--b-ink)!important;border-radius:22px;transition:translate .25s,rotate .25s}
+#who-can-join .audience-list>div:nth-child(1){background:#3A53B8!important}
+#who-can-join .audience-list>div:nth-child(2){background:#CF5C40!important}
+#who-can-join .audience-list>div:nth-child(3){background:var(--b-gold)!important}
+#who-can-join .audience-list>div:nth-child(4){background:#8A9A3B!important}
+#who-can-join .audience-list>div:hover{translate:0 -10px;rotate:-2deg}
+#who-can-join .audience-list p{font-size:18px;font-weight:700;margin:0}
+#who-can-join .audience-list span,#who-can-join .audience-list b{color:#fff!important}
+#who-can-join .audience-list>div:nth-child(3) *{color:var(--b-ink)!important}
+@media (max-width:900px){#who-can-join .audience-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#who-can-join .audience-list{grid-template-columns:1fr}#who-can-join .audience-list>div{min-height:0;gap:14px}}
+@media (prefers-reduced-motion:reduce){.stk{animation:none}}
+/* older hero rules make every child position:relative; the sticker layer must overlay */
+.bold-hero>.stickers{position:absolute!important;inset:0!important;width:auto;height:auto;margin:0;max-width:none}
