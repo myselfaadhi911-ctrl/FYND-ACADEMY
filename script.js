@@ -53,6 +53,15 @@
     if (event.target === dialog) dialog.close();
   });
 
+  // Lead tracking: Tag Manager forwards these events to Google Analytics.
+  window.dataLayer = window.dataLayer || [];
+  const track = (event) => window.dataLayer.push({ event });
+  document.addEventListener("click", (event) => {
+    const href = event.target.closest?.("a[href]")?.getAttribute("href") || "";
+    if (href.startsWith("tel:")) track("call_click");
+    else if (href.startsWith("https://wa.me/")) track("whatsapp_click");
+  }, true);
+
   // Enquiry forms have no server: they open WhatsApp with the details filled in,
   // and the visitor presses Send there.
   const WHATSAPP_NUMBER = "917510900094";
@@ -67,6 +76,7 @@
         if (text) lines.push(`${FIELD_LABELS[key] || key}: ${text}`);
       });
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      track("enquiry_whatsapp");
       window.open(url, "_blank", "noopener");
 
       const notice = form.querySelector(".form-notice");
